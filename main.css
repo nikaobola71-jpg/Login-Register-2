@@ -1,0 +1,351 @@
+:root {
+    --bg: #ffffff;
+    --card: #ffffff;
+    --text: #1c1e21;
+    --muted: #65676b;
+    --border: #dadde1;
+    --btn-bg: #000000;
+    --btn-text: #ffffff;
+    --btn-hover: #2b2b2b;
+}
+
+:root[data-theme="dark"] {
+    --bg: #3a3f44;
+    --card: #2b2f33;
+    --text: #f1f1f1;
+    --muted: #b4bac0;
+    --border: #50565c;
+    --btn-bg: #ffffff;
+    --btn-text: #000000;
+    --btn-hover: #d9d9d9;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+/* ---------- Top-right profile ---------- */
+header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 0.75rem 1.5rem;
+    z-index: 20;
+}
+
+#profileBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 999px;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+#profileBtn:hover {
+    background: none;
+    opacity: 0.8;
+}
+
+#profileBtn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
+
+#displayName {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+#profileMenu {
+    position: absolute;
+    top: calc(100% - 0.25rem);
+    right: 1.5rem;
+    min-width: 190px;
+    padding: 0.4rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+#logoutBtn {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0.6rem 0.75rem;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: #f23f43;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+#logoutBtn:hover {
+    background: #f23f43;
+    color: #fff;
+}
+
+/* ---------- Display name card ---------- */
+main {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem 1.5rem;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+}
+
+main p {
+    margin: 0 0 1.5rem;
+    color: var(--muted);
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+form label {
+    position: relative;
+    display: block;
+}
+
+form label input {
+    width: 100%;
+    height: 3.6rem;
+    padding: 1.35rem 1.1rem 0.4rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+form label span {
+    position: absolute;
+    top: 50%;
+    left: 1.1rem;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    transition: top 0.15s, font-size 0.15s;
+}
+
+form label input:focus + span,
+form label input:not(:placeholder-shown) + span {
+    top: 0.85rem;
+    font-size: 0.78rem;
+}
+
+form label input:focus {
+    outline: none;
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.3);
+}
+
+
+form button {
+    height: 3.2rem;
+    background: var(--btn-bg);
+    border: none;
+    border-radius: 999px;
+    color: var(--btn-text);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: var(--btn-hover);
+}
+
+/* ---------- Contact us button (bottom center) ---------- */
+#contactBtn {
+    position: fixed;
+    left: 50%;
+    bottom: 2rem;
+    transform: translateX(-50%);
+    padding: 0.85rem 2rem;
+    background: var(--btn-bg);
+    border-radius: 999px;
+    color: var(--btn-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+#contactBtn:hover {
+    background: var(--btn-hover);
+}
+
+#contactBtn:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+/* ---------- Theme toggle (top-left) ---------- */
+#themeToggle {
+    position: fixed;
+    top: 0.75rem;
+    left: 1.5rem;
+    z-index: 10;
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.switch {
+    position: relative;
+    display: block;
+    width: 56px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.track {
+    position: absolute;
+    inset: 0;
+    background: #d1d1d6;
+    border-radius: 999px;
+    transition: background-color 0.25s;
+}
+
+.thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s;
+}
+
+#themeSwitch:checked + .track {
+    background: #34c759;
+}
+
+#themeSwitch:checked + .track .thumb {
+    transform: translateX(24px);
+}
+
+#themeSwitch:focus-visible + .track {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body, .track, .thumb {
+        transition: none;
+    }
+    #credit {
+    position: fixed;
+    left: 1.5rem;
+    bottom: 1.25rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    user-select: none;
+}
+}
+
+#credit {
+    position: fixed;
+    left: 1.5rem;
+    right: auto;
+    bottom: 1.25rem;
+    transform: none;
+    width: auto;
+    margin: 0;
+    text-align: left;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    user-select: none;
+}
+#brand {
+    position: fixed;
+    top: 0.9rem;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    z-index: 5;
+    user-select: none;
+}
+
+#brandSmall {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}

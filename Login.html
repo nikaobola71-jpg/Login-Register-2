@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="auth.css">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    </script>
+</head>
+
+<body>
+    <div id="themeToggle">
+        <label class="switch">
+            <input type="checkbox" id="themeSwitch" aria-label="Toggle dark mode">
+            <b class="track"><b class="thumb"></b></b>
+        </label>
+        <div id="themeLabel">Light Mode</div>
+    </div>
+
+    <nav id="topnav">
+        <a href="Login.html">Login</a>
+        <a href="Register.html">Register</a>
+    </nav>
+
+    <main>
+        <h1>Log in</h1>
+        <form id="loginForm">
+            <label>
+                <input type="email" name="email" placeholder=" " required autocomplete="email">
+                <span>Email or mobile number</span>
+            </label>
+            <label>
+                <input type="password" name="password" placeholder=" " required autocomplete="current-password">
+                <span>Password</span>
+            </label>
+            <button type="submit">Log in</button>
+            <p id="message"></p>
+        </form>
+        <a href="#">Forgot password?</a>
+        <hr>
+        <a href="Register.html">Create new account</a>
+    </main>
+
+    <script>
+        /* ---------- Theme ---------- */
+        const themeSwitch = document.getElementById("themeSwitch");
+        const themeLabel = document.getElementById("themeLabel");
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            themeSwitch.checked = (theme === "dark");
+            themeLabel.textContent = (theme === "dark") ? "Dark Mode" : "Light Mode";
+            localStorage.setItem("theme", theme);
+        }
+
+        applyTheme(localStorage.getItem("theme") || "light");
+
+        themeSwitch.addEventListener("change", function () {
+            applyTheme(themeSwitch.checked ? "dark" : "light");
+        });
+
+        /* ---------- Login ---------- */
+        const form = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+
+        async function hash(text) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = form.elements.email.value.trim().toLowerCase();
+            const users = JSON.parse(localStorage.getItem("users") || "{}");
+
+            if (!users[email]) {
+                message.textContent = "You are not registered. Please create an account first.";
+                return;
+            }
+            if (users[email].password !== await hash(form.elements.password.value)) {
+                message.textContent = "Wrong password.";
+                return;
+            }
+            localStorage.setItem("currentUser", email);
+            window.location.href = "main.html";
+        });
+    </script>
+</body>
+
+</html>

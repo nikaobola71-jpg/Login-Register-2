@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="main.css">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+    </script>
+</head>
+
+<body>
+    <div id="themeToggle">
+        <label class="switch">
+            <input type="checkbox" id="themeSwitch" aria-label="Toggle dark mode">
+            <b class="track"><b class="thumb"></b></b>
+        </label>
+        <div id="themeLabel">Light Mode</div>
+    </div>
+
+    <header id="topbar" hidden>
+        <button id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span id="displayName"></span>
+            <svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7" />
+                <circle cx="50" cy="38" r="14" fill="currentColor" />
+                <path d="M24 74c0-12 12-18 26-18s26 6 26 18c0 2-2 4-4 4H28c-2 0-4-2-4-4z" fill="currentColor" />
+            </svg>
+        </button>
+        <div id="profileMenu" hidden>
+            <button id="logoutBtn" type="button">Log out</button>
+        </div>
+    </header>
+
+    <main id="welcome" hidden>
+        <p id="brandSmall">N.O LAUNCHER</p>
+        <h1>Login to Nika</h1>
+        <form id="nameForm">
+            <label>
+                <input type="text" id="nameInput" placeholder=" " maxlength="30" required autocomplete="nickname">
+                <span>Username</span>
+            </label>
+            <button type="submit">Log in</button>
+        </form>
+    </main>
+
+    <a id="contactBtn" href="ContactUS.html" hidden>Contact us</a>
+
+    <script>
+        /* ---------- Theme ---------- */
+        const themeSwitch = document.getElementById("themeSwitch");
+        const themeLabel = document.getElementById("themeLabel");
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            themeSwitch.checked = (theme === "dark");
+            themeLabel.textContent = (theme === "dark") ? "Dark Mode" : "Light Mode";
+            localStorage.setItem("theme", theme);
+        }
+
+        applyTheme(localStorage.getItem("theme") || "light");
+
+        themeSwitch.addEventListener("change", function () {
+            applyTheme(themeSwitch.checked ? "dark" : "light");
+        });
+
+        /* ---------- Profile menu ---------- */
+        const profileBtn = document.getElementById("profileBtn");
+        const profileMenu = document.getElementById("profileMenu");
+
+        function closeMenu() {
+            profileMenu.hidden = true;
+            profileBtn.setAttribute("aria-expanded", "false");
+        }
+
+        profileBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const willOpen = profileMenu.hidden;
+            profileMenu.hidden = !willOpen;
+            profileBtn.setAttribute("aria-expanded", String(willOpen));
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!profileMenu.contains(e.target)) closeMenu();
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeMenu();
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", function () {
+            localStorage.removeItem("currentUser");
+            window.location.href = "Login.html";
+        });
+
+        /* ---------- Profile / display name ---------- */
+        const currentEmail = localStorage.getItem("currentUser");
+        if (!currentEmail) {
+            window.location.href = "Login.html";
+        }
+
+        const profiles = JSON.parse(localStorage.getItem("profiles") || "{}");
+        const topbar = document.getElementById("topbar");
+        const welcome = document.getElementById("welcome");
+        const contactBtn = document.getElementById("contactBtn");
+
+        function showHome(name) {
+            document.getElementById("displayName").textContent = name;
+            topbar.hidden = false;
+            welcome.hidden = true;
+            contactBtn.hidden = false;
+        }
+
+        if (profiles[currentEmail]) {
+            showHome(profiles[currentEmail]);
+        } else {
+            welcome.hidden = false;
+        }
+
+        document.getElementById("nameForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("nameInput").value.trim();
+            if (!name) return;
+            profiles[currentEmail] = name;
+            localStorage.setItem("profiles", JSON.stringify(profiles));
+            showHome(name);
+        });
+    </script>
+    <footer id="credit">Made by Nika Obolashvili</footer>
+</body>
+<p id="brand">N.O LAUNCHER</p>
+
+</html>

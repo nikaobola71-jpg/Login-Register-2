@@ -1,0 +1,193 @@
+:root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1a1d29;
+    --border: #e3e6ef;
+    --accent: #000000;
+    --accent-text: #ffffff;
+}
+
+:root[data-theme="dark"] {
+    --bg: #3a3f44;
+    --card: #2b2f33;
+    --text: #f1f1f1;
+    --border: #50565c;
+    --accent: #ffffff;
+    --accent-text: #000000;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+main {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+main h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+main ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+main ul a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+main ul a svg {
+    transform: translateY(2px);
+}
+
+main ul a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    transform: translateY(-2px);
+}
+
+main ul a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+/* Back button (top-right) */
+#backBtn {
+    position: fixed;
+    top: 0.75rem;
+    right: 1.5rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+#backBtn:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* Theme toggle (top-left) */
+#themeToggle {
+    position: fixed;
+    top: 0.75rem;
+    left: 1.5rem;
+    z-index: 10;
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.switch {
+    position: relative;
+    display: block;
+    width: 56px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.track {
+    position: absolute;
+    inset: 0;
+    background: #d1d1d6;
+    border-radius: 999px;
+    transition: background-color 0.25s;
+}
+
+.thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s;
+}
+
+#themeSwitch:checked + .track {
+    background: #34c759;
+}
+
+#themeSwitch:checked + .track .thumb {
+    transform: translateX(24px);
+}
+
+#themeSwitch:focus-visible + .track {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body, .track, .thumb, main ul a {
+        transition: none;
+    }
+    main ul a:hover {
+        transform: none;
+    }
+}
